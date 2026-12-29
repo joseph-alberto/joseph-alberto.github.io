@@ -11,7 +11,7 @@ export const text = {
     contact: { en: "Contact", id: "Kontak" },
     role: { en: "Software engineer from Palembang, now in Tangerang", id: "Software engineer asal Palembang, sekarang di Tangerang" },
     hello: { en: "Hi, I’m Joseph. I turn ideas into code, usually with a glass of coffee nearby.", id: "Hai, aku Joseph. Kerjaanku mengubah ide jadi kode, biasanya sambil ngopi." },
-    intro: { en: "So far that has meant apps for rubber farmers, students and Roblox players. The part I enjoy most is taking something complicated and making it feel simple.", id: "Sejauh ini aku bikin aplikasi buat petani karet, pelajar, sampai pemain Roblox. Yang paling seru buatku itu bikin hal ribet jadi gampang dipakai." },
+    intro: { en: "I like taking something complicated and making it feel simple. If people can use it without having to think twice, I’ve done my job.", id: "Aku suka bikin hal yang ribet jadi sederhana. Kalau orang bisa langsung pakai tanpa bingung, berarti kerjaanku beres." },
     stay: { en: "Stay a while, and get to know me.", id: "Santai aja, lihat-lihat dulu." },
     aboutTitle: { en: "About me", id: "Tentang aku" },
     workTitle: { en: "Where I’ve worked", id: "Pernah kerja di mana aja" },
