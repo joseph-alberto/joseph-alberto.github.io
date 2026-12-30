@@ -57,4 +57,4 @@ def pier(p):
     p.line([(56,526),(195,484)],1.8,INK,1,.7);p.line([(-100,484),(40,526)],1.8,INK,1,.7);p.line([(-254,526),(-116,484)],1.8,INK,1,.7)
 svg='<svg class="art wide" viewBox="0 36 1600 536" role="img" aria-label="Pen sketch of Joseph sitting on a jetty by the Musi River with a laptop and a glass of coffee, looking at the Ampera Bridge">'
 svg+=layer(wide)+'<g class="boat2"><g transform="scale(.62)">'+layer(k.boat)+'</g></g><g class="boat"><g transform="scale(1.25)">'+layer(k.boat)+'</g></g><g transform="translate(300 4)">'+layer(pier)+layer(k.tea)+layer(k.steam,"steam")+layer(k.legs,"legs")+layer(k.body)+layer(k.head,"head")+'</g></svg>'
-open(S+"/river.svg","w").write(svg);print(len(svg)//1024,"KB")
+open(HERE+"/saved/river.svg","w").write(svg);print(len(svg)//1024,"KB")

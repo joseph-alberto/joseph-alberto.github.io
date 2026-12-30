@@ -37,7 +37,7 @@ export default function Home() {
                     </div>
                 </div>
                 <div className="pano">
-                    <Drawing name="river" />
+                    <Drawing name="space" />
                 </div>
 
                 <section id="about">

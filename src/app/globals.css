@@ -52,7 +52,6 @@ ul{list-style:none}.jobs li{display:grid;grid-template-columns:minmax(0,1fr) aut
 .two .btns{margin-top:28px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .art{display:block;width:100%;height:auto;overflow:visible}
-.boat{transform:translate(430px,372px);animation:boat 40s ease-in-out infinite alternate}@keyframes boat{to{transform:translate(290px,376px)}}
 .legs{transform-origin:200px 440px;animation:legs 3.4s ease-in-out infinite alternate}@keyframes legs{to{transform:rotate(-2.5deg)}}
 .head{transform-origin:176px 350px;animation:head 7s ease-in-out infinite}@keyframes head{0%,40%,100%{transform:none}55%,80%{transform:rotate(-7deg)}}
 .steam{animation:steam 4s ease-in-out infinite}@keyframes steam{0%,100%{opacity:.3}50%{opacity:1;transform:translateY(-4px)}}
@@ -62,8 +61,6 @@ footer{padding-block:28px;color:var(--dim);font-size:15px}
 @media(max-width:760px){.notes{max-width:260px}.pic{margin-bottom:20px}}
 .hero{padding-block:clamp(36px,5vw,72px) 0;align-items:start}.hero .say{margin-top:8px}
 .pano{overflow:hidden;margin-top:clamp(8px,2vw,28px)}.pano .art{max-width:none}
-.pano .boat{transform:translate(1240px,430px);animation-name:boatw}@keyframes boatw{from{transform:translate(1240px,430px)}to{transform:translate(900px,438px)}}
-.boat2{transform:translate(1130px,346px);animation:boat2 60s linear infinite alternate}@keyframes boat2{from{transform:translate(1130px,346px)}to{transform:translate(1420px,348px)}}
 #about{border-top:1px solid var(--line)}
 @media(max-width:760px){.hero .say{margin-top:0}.pano .art{width:1050px;margin-left:-150px}}
 
@@ -76,3 +73,9 @@ footer{padding-block:28px;color:var(--dim);font-size:15px}
 .lost h1{font-size:clamp(30px,4vw,48px)}.lost p{color:var(--dim);font-size:18px;max-width:32em;margin:14px auto 28px}
 .breath{transform-origin:220px 208px;animation:breath 4.5s ease-in-out infinite}@keyframes breath{50%{transform:scale(1.008,1.03)}}
 .zzz{animation:zzz 4.5s ease-in-out infinite}@keyframes zzz{0%,100%{opacity:.35}50%{opacity:1;transform:translateY(-5px)}}
+
+/* front drawing: out in space */
+.float{transform-box:fill-box;transform-origin:50% 50%;animation:float 8s ease-in-out infinite alternate}.slow{animation-duration:11s;animation-direction:alternate-reverse}@keyframes float{from{transform:translateY(-9px) rotate(-3deg)}to{transform:translateY(9px) rotate(4deg)}}
+.twinkle{animation:twinkle 4s ease-in-out infinite}.t1{animation-delay:-1.4s}.t2{animation-delay:-2.7s}@keyframes twinkle{50%{opacity:.15}}
+.comet{opacity:0;animation:comet 9s linear infinite}@keyframes comet{0%,78%{opacity:0;transform:none}80%{opacity:1}88%,100%{opacity:0;transform:translate(-340px,126px)}}
+.flag{transform-origin:1241px 456px;animation:flag 3s ease-in-out infinite alternate}@keyframes flag{from{transform:skewY(-3deg)}to{transform:skewY(5deg) scaleX(.94)}}

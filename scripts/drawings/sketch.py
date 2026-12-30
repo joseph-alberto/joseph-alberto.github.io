@@ -1,4 +1,4 @@
-"""Pen-drawing helpers. Run river.py, apartment.py, notebook.py, cat.py or frame_and_tree.py to redraw a picture."""
+"""Pen-drawing helpers. Run space.py, river.py, apartment.py, notebook.py, cat.py or frame_and_tree.py to redraw a picture."""
 import math,random,os
 HERE=os.path.dirname(os.path.abspath(__file__))
 S=os.path.join(HERE,"../../public/drawings")
