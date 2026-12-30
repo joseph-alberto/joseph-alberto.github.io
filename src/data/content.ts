@@ -9,7 +9,7 @@ export const text = {
     about: { en: "About", id: "Tentang" },
     work: { en: "Work", id: "Pengalaman" },
     contact: { en: "Contact", id: "Kontak" },
-    role: { en: "Software engineer from Palembang, now in Tangerang", id: "Software engineer asal Palembang, sekarang di Tangerang" },
+    role: { en: "Software engineer", id: "Software engineer" },
     hello: { en: "Hi, I’m Joseph. I turn ideas into code, usually with a glass of coffee nearby.", id: "Hai, aku Joseph. Kerjaanku mengubah ide jadi kode, biasanya sambil ngopi." },
     intro: { en: "I like taking something complicated and making it feel simple. If people can use it without having to think twice, I’ve done my job.", id: "Aku suka bikin hal yang ribet jadi sederhana. Kalau orang bisa langsung pakai tanpa bingung, berarti kerjaanku beres." },
     stay: { en: "Stay a while, and get to know me.", id: "Santai aja, lihat-lihat dulu." },
@@ -29,7 +29,7 @@ export const text = {
 };
 
 export const story: Text[] = [
-    { en: "I’m a programmer from Palembang. It all started with simple projects in college: plain to look at, messy inside, but I was so happy when they finally ran.", id: "Aku programmer asal Palembang. Semuanya mulai dari project sederhana waktu kuliah. Tampilannya seadanya, kodenya berantakan, tapi senangnya bukan main waktu akhirnya jalan." },
+    { en: "I’m a programmer. It all started with simple projects in college: plain to look at, messy inside, but I was so happy when they finally ran.", id: "Aku programmer. Semuanya mulai dari project sederhana waktu kuliah. Tampilannya seadanya, kodenya berantakan, tapi senangnya bukan main waktu akhirnya jalan." },
     { en: "After a while, people started trusting me with their apps, and it turned into a career. My first company taught me that writing code is only half the job. The rest is talking to people, understanding their problem and working as a team.", id: "Lama-lama ada yang percaya minta dibuatkan aplikasi, sampai akhirnya jadi karier. Di perusahaan pertama aku belajar kalau ngoding itu baru separuh kerjaan. Sisanya ngobrol sama orang, paham masalahnya, dan kerja bareng tim." },
     { en: "Then I decided to leave home. New city, new team, and problems much bigger than anything I built in college. I was nervous at first, then it started to feel like home.", id: "Lalu aku memutuskan merantau. Kota baru, tim baru, dan masalah yang jauh lebih besar dari project kuliah dulu. Awalnya deg-degan, lama-lama malah betah." },
     { en: "These days I work on whole applications, from the screens people tap to the systems behind them. I’m still after the same thing as before: that moment when something complicated finally works and people use it.", id: "Sekarang aku ngerjain aplikasi dari tampilan sampai sistem di belakangnya. Yang aku cari masih sama seperti dulu, yaitu momen waktu sesuatu yang ribet akhirnya jalan dan dipakai orang." },

@@ -5,7 +5,7 @@ import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
 const title = "Joseph Alberto, software engineer";
-const description = "Joseph Alberto is a software engineer from Palembang, now in Tangerang, Indonesia.";
+const description = "Joseph Alberto is a software engineer who likes making complicated things feel simple.";
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://joseph-alberto.github.io"),
