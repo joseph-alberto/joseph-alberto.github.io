@@ -4,9 +4,15 @@ import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
+const title = "Joseph Alberto, software engineer";
+const description = "Joseph Alberto is a software engineer from Palembang, now in Tangerang, Indonesia.";
+
 export const metadata: Metadata = {
-    title: "Joseph Alberto, software engineer",
-    description: "Joseph Alberto is a software engineer from Palembang, now in Tangerang, Indonesia.",
+    metadataBase: new URL("https://joseph-alberto.github.io"),
+    title,
+    description,
+    openGraph: { type: "website", siteName: "Joseph Alberto", title, description, url: "/" },
+    twitter: { card: "summary_large_image" },
 };
 
 // Runs before the first paint so a saved light theme doesn't flash dark.

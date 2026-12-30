@@ -1,8 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-import { flushSync } from "react-dom";
 import Drawing from "@/src/components/Drawing";
 import Header from "@/src/components/Header";
+import { useLang } from "@/src/components/usePrefs";
 import { jobs, projects, story, text, type Lang } from "@/src/data/content";
 
 const newTab = { target: "_blank", rel: "noopener noreferrer" };
@@ -20,33 +19,11 @@ const WorkList = ({ items, lang }: { items: typeof jobs; lang: Lang }) => (
 );
 
 export default function Home() {
-    const [lang, setLang] = useState<Lang>("en");
-
-    useEffect(() => {
-        try {
-            if (localStorage.getItem("lang") === "id") setLang("id");
-        } catch {}
-    }, []);
-
-    useEffect(() => {
-        document.documentElement.lang = lang;
-    }, [lang]);
-
-    const changeLang = (next: Lang) => {
-        if (next === lang) return;
-        flushSync(() => setLang(next));
-        try {
-            localStorage.setItem("lang", next);
-        } catch {}
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        document
-            .querySelectorAll("[data-t]")
-            .forEach((el) => el.animate({ opacity: [0, 1] }, { duration: 380, easing: "ease-out" }));
-    };
+    const [lang, setLang] = useLang();
 
     return (
         <>
-            <Header lang={lang} onLang={changeLang} />
+            <Header lang={lang} onLang={setLang} />
             <main id="top">
                 <div className="hero w">
                     <div>

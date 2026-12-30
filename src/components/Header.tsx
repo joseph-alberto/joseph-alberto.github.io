@@ -1,43 +1,33 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { useTheme, type Theme } from "./usePrefs";
 import { text, type Lang } from "@/src/data/content";
 
-type Props = { lang: Lang; onLang: (lang: Lang) => void };
-type Theme = "light" | "dark";
-type ViewTransitionDocument = Document & { startViewTransition?: (run: () => void) => { ready: Promise<void> } };
+/** `home` is the path to the front page when the header is shown somewhere else. */
+type Props = { lang: Lang; onLang: (lang: Lang) => void; home?: string };
 
 const themeLabel: Record<Lang, Record<Theme, string>> = {
     en: { light: "Switch to dark mode", dark: "Switch to light mode" },
     id: { light: "Ganti ke mode gelap", dark: "Ganti ke mode terang" },
 };
 
-const Header = ({ lang, onLang }: Props) => {
+const Header = ({ lang, onLang, home = "" }: Props) => {
     const button = useRef<HTMLButtonElement>(null);
-    const [theme, setTheme] = useState<Theme>("dark");
-
-    useEffect(() => setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark"), []);
+    const [theme, setTheme] = useTheme();
 
     const toggleTheme = () => {
         const root = document.documentElement;
-        const next: Theme = root.dataset.theme === "light" ? "dark" : "light";
-        const apply = () => {
-            root.dataset.theme = next;
-        };
-        setTheme(next);
-        try {
-            localStorage.setItem("theme", next);
-        } catch {}
-
-        const doc = document as ViewTransitionDocument;
+        const apply = () => setTheme(theme === "light" ? "dark" : "light");
         const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!doc.startViewTransition || still || !button.current) return apply();
+        if (!document.startViewTransition || still || !button.current) return apply();
 
         // The new theme spreads out from the button.
         const { left, top, width, height } = button.current.getBoundingClientRect();
         const x = left + width / 2;
         const y = top + height / 2;
         const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        doc.startViewTransition(apply)
+        document
+            .startViewTransition(apply)
             .ready.then(() =>
                 root.animate(
                     { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
@@ -50,13 +40,13 @@ const Header = ({ lang, onLang }: Props) => {
     return (
         <header>
             <div className="w">
-                <a href="#top">
+                <a href={home || "#top"}>
                     <b>Joseph Alberto</b>
                 </a>
                 <nav aria-label={lang === "id" ? "Utama" : "Main"}>
-                    <a href="#about" data-t>{text.about[lang]}</a>
-                    <a href="#work" data-t>{text.work[lang]}</a>
-                    <a href="#contact" data-t>{text.contact[lang]}</a>
+                    <a href={`${home}#about`} data-t>{text.about[lang]}</a>
+                    <a href={`${home}#work`} data-t>{text.work[lang]}</a>
+                    <a href={`${home}#contact`} data-t>{text.contact[lang]}</a>
                 </nav>
                 <div className="tools">
                     <div className="langs" role="group" aria-label={lang === "id" ? "Bahasa" : "Language"}>

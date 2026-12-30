@@ -19,6 +19,12 @@ export const text = {
     contactTitle: { en: "Say hello", id: "Ngobrol, yuk" },
     contactText: { en: "The easiest way to reach me is LinkedIn.", id: "Paling gampang hubungi aku lewat LinkedIn." },
     linkedin: { en: "Message me on LinkedIn", id: "Chat di LinkedIn" },
+    lostTitle: { en: "This page isn’t here", id: "Halamannya nggak ada" },
+    lostText: {
+        en: "Maybe the link is wrong, maybe the cat slept on the wrong key. Either way, let’s head back.",
+        id: "Mungkin link-nya salah, mungkin juga keyboard-nya ketiduran kucing. Balik aja, yuk.",
+    },
+    lostBack: { en: "Back to the front page", id: "Balik ke halaman depan" },
     stack: { en: "I mostly work with TypeScript, React, Next.js, Golang, Node.js and Laravel.", id: "Biasanya ngoding pakai TypeScript, React, Next.js, Golang, Node.js, dan Laravel." },
 };
 
