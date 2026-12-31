@@ -25,6 +25,9 @@ export const text = {
         id: "Mungkin link-nya salah, mungkin juga keyboard-nya ketiduran kucing. Balik aja, yuk.",
     },
     lostBack: { en: "Back to the front page", id: "Balik ke halaman depan" },
+    playground: same("Playground"),
+    scroll: { en: "Scroll to explore", id: "Scroll pelan-pelan" },
+    again: { en: "Back to the start", id: "Balik ke awal" },
     stack: { en: "I mostly work with TypeScript, React, Next.js, Golang, Node.js and Laravel.", id: "Biasanya ngoding pakai TypeScript, React, Next.js, Golang, Node.js, dan Laravel." },
 };
 
@@ -34,6 +37,34 @@ export const story: Text[] = [
     { en: "Then I decided to leave home. New city, new team, and problems much bigger than anything I built in college. I was nervous at first, then it started to feel like home.", id: "Lalu aku memutuskan merantau. Kota baru, tim baru, dan masalah yang jauh lebih besar dari project kuliah dulu. Awalnya deg-degan, lama-lama malah betah." },
     { en: "These days I work on whole applications, from the screens people tap to the systems behind them. I’m still after the same thing as before: that moment when something complicated finally works and people use it.", id: "Sekarang aku ngerjain aplikasi dari tampilan sampai sistem di belakangnya. Yang aku cari masih sama seperti dulu, yaitu momen waktu sesuatu yang ribet akhirnya jalan dan dipakai orang." },
     { en: "The view from the window has changed, but the coffee and the code haven’t.", id: "Pemandangan dari jendela sudah beda, tapi kopi sama ngodingnya tetap." },
+];
+
+/** The same story, cut into short lines for the front page. One list per stop of the journey. */
+export const verses: Record<Lang, string[]>[] = [
+    {
+        en: ["I like taking something complicated", "and making it feel simple.", "If people can use it", "without having to think twice,", "I’ve done my job."],
+        id: ["Aku suka bikin hal yang ribet", "jadi sederhana.", "Kalau orang bisa langsung pakai", "tanpa bingung,", "berarti kerjaanku beres."],
+    },
+    {
+        en: ["I’m a programmer.", "It all started with simple projects in college:", "plain to look at, messy inside,", "but I was so happy", "when they finally ran."],
+        id: ["Aku programmer.", "Semuanya mulai dari project sederhana waktu kuliah.", "Tampilannya seadanya, kodenya berantakan,", "tapi senangnya bukan main", "waktu akhirnya jalan."],
+    },
+    {
+        en: ["After a while, people started trusting me", "with their apps, and it turned into a career.", "My first company taught me", "that writing code is only half the job.", "The rest is talking to people,", "understanding their problem", "and working as a team."],
+        id: ["Lama-lama ada yang percaya", "minta dibuatkan aplikasi,", "sampai akhirnya jadi karier.", "Di perusahaan pertama aku belajar", "kalau ngoding itu baru separuh kerjaan.", "Sisanya ngobrol sama orang, paham masalahnya,", "dan kerja bareng tim."],
+    },
+    {
+        en: ["Then I decided to leave home.", "New city, new team,", "and problems much bigger", "than anything I built in college.", "I was nervous at first,", "then it started to feel like home."],
+        id: ["Lalu aku memutuskan merantau.", "Kota baru, tim baru,", "dan masalah yang jauh lebih besar", "dari project kuliah dulu.", "Awalnya deg-degan,", "lama-lama malah betah."],
+    },
+    {
+        en: ["These days I work on whole applications,", "from the screens people tap", "to the systems behind them.", "I’m still after the same thing as before:", "that moment when something complicated", "finally works and people use it."],
+        id: ["Sekarang aku ngerjain aplikasi", "dari tampilan sampai sistem di belakangnya.", "Yang aku cari masih sama seperti dulu,", "yaitu momen waktu sesuatu yang ribet", "akhirnya jalan dan dipakai orang."],
+    },
+    {
+        en: ["The view from the window has changed,", "but the coffee and the code haven’t."],
+        id: ["Pemandangan dari jendela sudah beda,", "tapi kopi sama ngodingnya tetap."],
+    },
 ];
 
 export const jobs: Entry[] = [

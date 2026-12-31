@@ -1,8 +1,9 @@
-import { Archivo } from "next/font/google";
+import { Archivo, Newsreader } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
 const title = "Joseph Alberto, software engineer";
 const description = "Joseph Alberto is a software engineer who likes making complicated things feel simple.";
@@ -20,7 +21,7 @@ const setTheme = `try{document.documentElement.dataset.theme=localStorage.getIte
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" data-theme="dark" className={archivo.variable} suppressHydrationWarning>
+        <html lang="en" data-theme="dark" className={`${archivo.variable} ${newsreader.variable}`} suppressHydrationWarning>
             <head>
                 <script dangerouslySetInnerHTML={{ __html: setTheme }} />
             </head>

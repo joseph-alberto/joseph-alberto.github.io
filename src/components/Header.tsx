@@ -1,17 +1,18 @@
 "use client";
+import Link from "next/link";
 import { useRef } from "react";
 import { useTheme, type Theme } from "./usePrefs";
 import { text, type Lang } from "@/src/data/content";
 
-/** `home` is the path to the front page when the header is shown somewhere else. */
-type Props = { lang: Lang; onLang: (lang: Lang) => void; home?: string };
+/** `home` is the path to the front page when the header is shown somewhere else. `clear` lets the page show through. */
+type Props = { lang: Lang; onLang: (lang: Lang) => void; home?: string; clear?: boolean; here?: "playground" };
 
 const themeLabel: Record<Lang, Record<Theme, string>> = {
     en: { light: "Switch to dark mode", dark: "Switch to light mode" },
     id: { light: "Ganti ke mode gelap", dark: "Ganti ke mode terang" },
 };
 
-const Header = ({ lang, onLang, home = "" }: Props) => {
+const Header = ({ lang, onLang, home = "", clear, here }: Props) => {
     const button = useRef<HTMLButtonElement>(null);
     const [theme, setTheme] = useTheme();
 
@@ -38,7 +39,7 @@ const Header = ({ lang, onLang, home = "" }: Props) => {
     };
 
     return (
-        <header>
+        <header className={clear ? "clear" : undefined}>
             <div className="w">
                 <a href={home || "#top"}>
                     <b>Joseph Alberto</b>
@@ -47,6 +48,7 @@ const Header = ({ lang, onLang, home = "" }: Props) => {
                     <a href={`${home}#about`} data-t>{text.about[lang]}</a>
                     <a href={`${home}#work`} data-t>{text.work[lang]}</a>
                     <a href={`${home}#contact`} data-t>{text.contact[lang]}</a>
+                    <Link href="/playground" aria-current={here === "playground" ? "page" : undefined}>{text.playground[lang]}</Link>
                 </nav>
                 <div className="tools">
                     <div className="langs" role="group" aria-label={lang === "id" ? "Bahasa" : "Language"}>
