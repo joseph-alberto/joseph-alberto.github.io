@@ -21,7 +21,7 @@ type Cut = {
     soft: number;
     float: number;
     spin?: number;
-    kind?: "main" | "ground";
+    kind?: "main";
 };
 
 export const STOPS = 5;
@@ -31,16 +31,11 @@ const FRAME_MS = 350;
 const NAMES = ["bg", "c", "pen", "red", "kopi", "hair", "milk", "leaf", "cut", "tee", "lamp", "tin"];
 
 const CUTS: Cut[] = [
-    { file: "journey/astronaut", stop: 0, size: 1, dx: 0, dy: 0, dz: 0, px: 900, soft: 0.02, float: 1.6, kind: "main" },
-    { file: "journey/mug", stop: 0, size: 0.2, dx: -0.19, dy: 0.2, dz: 1.2, px: 320, soft: 0.02, float: 2.4, spin: 0.25 },
-    { file: "journey/planet", stop: 0, size: 0.36, dx: 0.14, dy: 0.31, dz: -5, px: 360, soft: 0.02, float: 0.8 },
     { file: "notebook", stop: 1, size: 0.9, dx: 0, dy: 0, dz: 0, px: 1000, soft: 0.1, float: 0.7, kind: "main" },
     { file: "rubber-tree", stop: 2, size: 1.05, dx: 0, dy: 0, dz: 0, px: 1000, soft: 0.16, float: 0.4, kind: "main" },
+    { file: "journey/leaf", stop: 2, size: 0.1, dx: -0.17, dy: 0.24, dz: 1.5, px: 240, soft: 0.02, float: 2.4, spin: 0.45 },
     { file: "apartment", stop: 3, size: 1.1, dx: 0, dy: 0, dz: 0, px: 1000, soft: 0.07, float: 0.5, kind: "main" },
-    { file: "journey/moon", stop: 4, size: 0, dx: 0, dy: 0, dz: -1, px: 2000, soft: 0.05, float: 0, kind: "ground" },
-    { file: "journey/rocket", stop: 4, size: 0.86, dx: 0.04, dy: 0, dz: -1.2, px: 800, soft: 0.02, float: 0, kind: "main" },
-    { file: "journey/ringed", stop: 4, size: 0.46, dx: -0.07, dy: 0.34, dz: -6, px: 620, soft: 0.02, float: 0.9 },
-    { file: "journey/planet", stop: 4, size: 0.2, dx: 0.22, dy: 0.42, dz: -5, px: 360, soft: 0.02, float: 0.7 },
+    { file: "journey/cat", stop: 4, size: 0.8, dx: 0, dy: -0.04, dz: 0, px: 1100, soft: 0.06, float: 0.2, kind: "main" },
 ];
 
 const NOISE = /* glsl */ `
@@ -113,12 +108,12 @@ void main(){vec2 p=vUv*vec2(5.,2.2)+uSeed;
         addMist(-stop * GAP - GAP * 0.42, 0.6, 0.62);
         addMist(-stop * GAP - GAP * 0.72, -0.8, 0.7);
     }
-    addMist(-(STOPS - 1) * GAP + 2.2, -2.6, 0.75, 1);
+    addMist(-(STOPS - 1) * GAP + 2.2, -2.6, 0.6, 1);
     addMist(-(STOPS - 1) * GAP - 3.5, -1.2, 0.5, 1);
 
     // Specks of chalk dust that give the mist some depth.
     const dustGeo = new THREE.BufferGeometry();
-    const dustCount = 520;
+    const dustCount = 200;
     const dust = new Float32Array(dustCount * 3);
     const random = (() => {
         let seed = 7;
@@ -140,7 +135,7 @@ void main(){vec2 p=vUv*vec2(5.,2.2)+uSeed;
     dotPen.fillStyle = glow;
     dotPen.fillRect(0, 0, 32, 32);
     const dotMap = new THREE.CanvasTexture(dot);
-    const dustMat = new THREE.PointsMaterial({ size: 0.05, map: dotMap, transparent: true, opacity: 0.55, depthWrite: false });
+    const dustMat = new THREE.PointsMaterial({ size: 0.05, map: dotMap, transparent: true, opacity: 0.3, depthWrite: false });
     const dustPoints = new THREE.Points(dustGeo, dustMat);
     scene.add(dustPoints);
     scene.fog = new THREE.Fog(0x000000, 5, 21);
@@ -255,7 +250,6 @@ void main(){
     let viewW = 1;
     let viewH = 1;
     let wide = true;
-    let horizon = 0;
     const layout = () => {
         viewH = 2 * VIEW * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
         viewW = viewH * camera.aspect;
@@ -269,24 +263,10 @@ void main(){
             const z = -cut.stop * GAP + cut.dz;
             // Things further back are drawn bigger so they look the size they were given.
             const far = (VIEW - cut.dz) / VIEW;
-            if (cut.kind === "ground") {
-                const width = viewW * 1.3 * far;
-                mesh.scale.set(width, width / aspect, 1);
-                const height = width / aspect;
-                item.base.set(0, (-viewH / 2) * far + height * 0.5 - height * 0.12, z);
-                // The horizon, as the camera at the stop sees it.
-                horizon = (item.base.y + height * 0.5 - height * 0.2) / far;
-                continue;
-            }
-            const last = cut.stop === STOPS - 1 && cut.kind === "main";
-            let height = mainH * cut.size * (last && !wide ? 0.8 : 1);
+            let height = mainH * cut.size;
             if (cut.kind === "main" && height * aspect > maxW) height = maxW / aspect;
             mesh.scale.set(height * aspect * far, height * far, 1);
-            let y = centerY + cut.dy * viewH;
-            // The rocket stands on the moon.
-            if (last) y = horizon + height * 0.47;
-            // On a narrow screen the rocket moves aside so the words stay readable.
-            item.base.set((last && !wide ? viewW * 0.24 : centerX + cut.dx * viewW) * far, y * far, z);
+            item.base.set((centerX + cut.dx * viewW) * far, (centerY + cut.dy * viewH) * far, z);
         }
     };
 

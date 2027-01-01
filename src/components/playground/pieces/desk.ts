@@ -170,14 +170,12 @@ const desk: Piece = (s) => {
     });
     s.each((time) => leaves.forEach((leaf, n) => (leaf.rotation.x = Math.sin(time * 0.8 + n) * 0.05)));
 
-    // Shelf: books and a small rocket
+    // Shelf: books and a small cactus
     s.box(r, [0.3, 0.07, 2], wood, [-2.76, 2.2, 0.7], undefined, 0.02);
     const books = [0xd9604f, 0x22d3ee, 0xf2c84b, 0x24606b, 0xee8fb0, 0x7fa06a];
     books.forEach((color, n) => s.box(r, [0.22, 0.34 + (n % 3) * 0.06, 0.09], color, [-2.76, 2.41 + (n % 3) * 0.03, 0.02 + n * 0.11], [n === 5 ? 0.22 : 0, 0, 0], 0.015));
-    const rocket = s.group(r, [-2.76, 2.24, 1.35]);
-    s.tube(rocket, 0.09, 0.1, 0.3, white, [0, 0.2, 0]);
-    s.tube(rocket, 0, 0.09, 0.16, 0xd9604f, [0, 0.43, 0]);
-    for (const a of [0, 2.1, 4.2]) s.box(rocket, [0.03, 0.13, 0.1], 0xd9604f, [Math.sin(a) * 0.1, 0.1, Math.cos(a) * 0.1], [0, a, 0], 0.01);
+    s.tube(r, 0.1, 0.08, 0.14, 0xd9604f, [-2.76, 2.31, 1.35]);
+    s.ball(r, 0.09, 0x5aa469, [-2.76, 2.47, 1.35], [1, 1.5, 1]);
     const sign = s.board(128, 128, (pen) => {
         pen.fillStyle = "#17191b";
         pen.fillRect(0, 0, 128, 128);

@@ -1,5 +1,6 @@
 "use client";
 import Header from "@/src/components/Header";
+import HeroEditor from "@/src/components/HeroEditor";
 import Journey from "@/src/components/Journey";
 import { useFocusLines } from "@/src/components/useFocusLines";
 import { useLang } from "@/src/components/usePrefs";
@@ -34,6 +35,7 @@ export default function Home() {
                         <p className="role" data-ln="up" data-t>{text.role[lang]}</p>
                         <p className="say" data-ln="up" data-t>{text.hello[lang]}</p>
                     </div>
+                    <HeroEditor lang={lang} />
                     <p className="hint" data-ln="up">
                         <span className="ring" aria-hidden="true" />
                         <span data-t>{text.scroll[lang]}</span>
